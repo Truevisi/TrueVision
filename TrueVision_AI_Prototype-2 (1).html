@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrueVision AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;background:linear-gradient(135deg,#eef3ff,#f7f0ff);color:#172554;padding:28px 16px}
+.card{max-width:920px;margin:auto;background:#fff;border-radius:30px;padding:42px;box-shadow:0 15px 45px rgba(30,41,90,.12)}
+.brand{display:flex;align-items:center;gap:22px;margin-bottom:34px}
+.eye{width:90px;height:62px;border:6px solid #536dfe;border-radius:70% 30%;transform:rotate(-5deg);position:relative}
+.eye:after{content:"";position:absolute;width:25px;height:25px;background:#172554;border-radius:50%;left:27px;top:13px}
+h1{font-size:56px;margin:0;color:#14245d;letter-spacing:-2px}
+h1 span{color:#7865f5}
+.tag{font-size:23px;color:#5b62c9;margin-top:7px}
+.intro{font-size:25px;line-height:1.45;font-weight:bold;margin:30px 0}
+.upload{border:3px dashed #9db1ff;border-radius:25px;padding:42px;text-align:center}
+.media-icon{font-size:55px}
+.upload h2{font-size:30px;margin:15px}
+input[type=file]{font-family:Arial;font-size:16px;max-width:100%;margin:10px}
+button{border:0;border-radius:18px;background:linear-gradient(135deg,#5147e8,#6655f4);color:white;font-family:Georgia;font-weight:bold;font-size:21px;padding:18px 36px;cursor:pointer;margin-top:18px}
+button:hover{opacity:.9}
+.result{display:none;margin-top:28px;background:#e9fbf4;border-radius:25px;padding:27px;color:#146b3a}
+.result h2{margin:0 0 10px;font-size:26px}
+.result p{font-size:19px;line-height:1.5;color:#58708a}
+.badge{font-size:25px;font-weight:bold}
+@media(max-width:650px){
+ body{padding:14px 10px}.card{padding:28px 18px;border-radius:25px}
+ .brand{gap:12px}.eye{width:65px;height:45px;border-width:4px}.eye:after{width:18px;height:18px;left:20px;top:10px}
+ h1{font-size:34px;letter-spacing:-1px}.tag{font-size:16px}.intro{font-size:20px}
+ .upload{padding:28px 12px}.upload h2{font-size:24px}button{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">
+    <div class="eye"></div>
+    <div>
+      <h1>TrueVision <span>AI</span></h1>
+      <div class="tag">See the Real. Stop the Fake.</div>
+    </div>
+  </div>
+
+  <div class="intro">
+    AI-powered detection of manipulated and<br>
+    AI-generated digital content.
+  </div>
+
+  <div class="upload">
+    <div class="media-icon">🖼️ ▶️</div>
+    <h2>Upload Image / Video</h2>
+    <input id="file" type="file" accept="image/*,video/*">
+    <br>
+    <button onclick="analyze()">🔍 &nbsp;Analyze Content</button>
+  </div>
+
+  <div id="result" class="result">
+    <h2>🛡️ Demo Result: <span class="badge">REAL</span></h2>
+    <div class="badge">Confidence Score: 94%</div>
+    <p>This is a prototype demonstration. A trained AI detection model can be connected here to analyze real uploaded content.</p>
+  </div>
+</div>
+
+<script>
+function analyze(){
+  const file=document.getElementById("file").files[0];
+  if(!file){alert("Please choose an image or video first.");return;}
+  document.getElementById("result").style.display="block";
+}
+</script>
+</body>
+</html>
